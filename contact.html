@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تواصل معنا | يسر للقرض الحسن</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 'cairo': ['Cairo', 'sans-serif'] },
+                    colors: { emerald: '#10B981', gold: '#F59E0B' }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+        .glass { backdrop-filter: blur(10px); background: rgba(255,255,255,0.3); }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-gray-50 to-emerald/5 min-h-screen pt-20">
+    <!-- Header -->
+    <header class="glass shadow-lg fixed w-full z-50 top-0 py-4 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <img src="assets/logo-yusr-modern.svg" alt="يسر" class="h-12 w-auto">
+            <nav>
+                <a href="index.html" class="mr-6 hover:text-emerald transition">الرئيسية</a>
+                <a href="contact.html" class="text-emerald font-bold">تواصل معنا</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-2xl mx-auto px-6 py-20">
+        <div class="text-center mb-20">
+            <h1 class="text-4xl md:text-5xl font-bold bg-gradient-to-r from-emerald to-gold bg-clip-text text-transparent mb-6">تواصل معنا</h1>
+            <p class="text-xl text-gray-600 mb-8">نحن هنا لمساعدتك في كل خطوة</p>
+            <div class="glass p-6 rounded-2xl w-full max-w-md mx-auto">
+                <div class="flex items-center justify-center space-x-4 space-x-reverse mb-4">
+                    <span class="text-2xl">📞</span>
+                    <span class="text-xl font-bold">966-500-123456</span>
+                </div>
+                <div class="flex items-center justify-center space-x-4 space-x-reverse">
+                    <span class="text-2xl">✉️</span>
+                    <span class="text-xl font-bold">info@yusr.sa</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Form -->
+        <form id="contactForm" class="space-y-6 glass p-12 rounded-3xl shadow-2xl">
+            <div>
+                <label class="block text-lg font-semibold mb-2">الاسم الكامل</label>
+                <input type="text" id="name" required class="w-full p-4 border border-gray-300 rounded-xl focus:ring-4 focus:ring-emerald/20 focus:border-emerald transition">
+            </div>
+            <div>
+                <label class="block text-lg font-semibold mb-2">البريد الإلكتروني</label>
+                <input type="email" id="email" required class="w-full p-4 border border-gray-300 rounded-xl focus:ring-4 focus:ring-emerald/20 focus:border-emerald transition">
+            </div>
+            <div>
+                <label class="block text-lg font-semibold mb-2">رقم الهاتف</label>
+                <input type="tel" id="phone" required class="w-full p-4 border border-gray-300 rounded-xl focus:ring-4 focus:ring-emerald/20 focus:border-emerald transition">
+            </div>
+            <div>
+                <label class="block text-lg font-semibold mb-2">نوع الرسالة</label>
+                <select id="messageType" class="w-full p-4 border border-gray-300 rounded-xl focus:ring-4 focus:ring-emerald/20 focus:border-emerald">
+                    <option>استفسار عام</option>
+                    <option>مشكلة تقنية</option>
+                    <option>اقتراح تطوير</option>
+                    <option>شراكة</option>
+                    <option>تبرع وقفي</option>
+                    <option>آخر</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-lg font-semibold mb-2">رسالتك</label>
+                <textarea id="message" rows="6" required placeholder="أخبرنا بتفاصيل استفسارك..." class="w-full p-4 border border-gray-300 rounded-xl focus:ring-4 focus:ring-emerald/20 focus:border-emerald transition resize-vertical"></textarea>
+            </div>
+            <button type="submit" class="w-full bg-gradient-to-r from-emerald to-green-600 text-white py-6 rounded-xl font-bold text-xl hover:shadow-2xl hover:scale-[1.02] transition-all duration-300">
+                إرسال الرسالة
+            </button>
+        </form>
+
+        <!-- Success Message -->
+        <div id="successMessage" class="glass p-8 rounded-2xl mt-8 hidden text-center">
+            <div class="text-6xl mb-6 animate-bounce">✅</div>
+            <h2 class="text-2xl font-bold text-emerald mb-4">تم إرسال رسالتك بنجاح!</h2>
+            <p class="text-lg text-gray-600 mb-6">سنرد عليك خلال 24 ساعة على البريد الإلكتروني أو الهاتف.</p>
+            <a href="index.html" class="bg-emerald text-white px-8 py-3 rounded-xl font-bold hover:shadow-lg transition">العودة للرئيسية</a>
+        </div>
+
+        <!-- Social Links -->
+        <div class="text-center mt-20 pt-12 border-t-2 border-emerald/20">
+            <h3 class="text-2xl font-bold mb-6">تابعنا</h3>
+            <div class="flex justify-center space-x-8 space-x-reverse text-3xl">
+                <a href="#" class="hover:text-emerald transition p-4 rounded-xl bg-white/50 hover:bg-emerald/20">📱</a>
+                <a href="#" class="hover:text-emerald transition p-4 rounded-xl bg-white/50 hover:bg-emerald/20">📧</a>
+                <a href="#" class="hover:text-emerald transition p-4 rounded-xl bg-white/50 hover:bg-emerald/20">🐦</a>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const messageType = document.getElementById('messageType').value;
+            const message = document.getElementById('message').value.trim();
+
+            // Validation
+            const phoneRegex = /^[5|0|9]\d{8}$/; // Saudi phone pattern
+            if (!phoneRegex.test(phone)) {
+                alert('رقم الهاتف يجب أن يكون رقم سعودي صحيح (مثال: 0500123456)');
+                return;
+            }
+            if (!email.includes('@')) {
+                alert('البريد الإلكتروني غير صحيح');
+                return;
+            }
+
+            // Simulate send
+            this.classList.add('opacity-50');
+            setTimeout(() => {
+                this.style.display = 'none';
+                document.getElementById('successMessage').classList.remove('hidden');
+            }, 1500);
+        });
+    </script>
+</body>
+</html>

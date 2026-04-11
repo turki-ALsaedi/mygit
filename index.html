@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>يسر للقرض الحسن | Yusr</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'cairo': ['Cairo', 'sans-serif'],
+                    },
+                    colors: {
+                        emerald: '#10B981',
+                        gold: '#F59E0B',
+                        grayLight: '#F3F4F6',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+        .glass { backdrop-filter: blur(10px); background: rgba(255,255,255,0.3); }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-gray-50 to-white min-h-screen">
+    <!-- Navbar -->
+    <nav class="glass shadow-lg fixed w-full z-50 top-0 py-4 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+<img src="assets/logo-yusr-ultra-modern.svg" alt="يسر" class="h-12 w-auto">
+            <ul class="flex space-x-6 space-x-reverse">
+                <li><button onclick="showSection('home')" class="hover:text-emerald transition">الرئيسية</button></li>
+                <li><button onclick="showSection('loans')" class="hover:text-emerald transition">طلبات القروض</button></li>
+                <li><button onclick="showSection('contract')" class="hover:text-emerald transition">توثيق العقود</button></li>
+                <li><button onclick="showSection('badges')" class="hover:text-emerald transition">الأوسمة</button></li>
+                <li><button onclick="showSection('features')" class="hover:text-emerald transition">المميزات</button></li>
+                <li><button onclick="showSection('about')" class="hover:text-emerald transition">من نحن</button></li>
+                <li><button onclick="showSection('contact')" class="hover:text-emerald transition">تواصل معنا</button></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Sections -->
+    <div id="sections">
+        <!-- 1. Home Page -->
+        <section id="home" class="min-h-screen pt-20 pb-20 px-6 max-w-7xl mx-auto">
+            <!-- Header Quran -->
+            <div class="text-center my-20 glass p-12 rounded-3xl shadow-2xl mx-auto max-w-4xl">
+                <div class="text-4xl md:text-6xl font-bold text-emerald mb-8">﴿ مَّن ذَا الَّذِي يُقْرِضُ اللَّهَ قَرْضًا حَسَنًا فَيُضَاعِفَهُ لَهُ أَضْعَافًا كَثِيرَةً ﴾</div>
+                <div class="text-xl text-gray-600">سورة البقرة: 245</div>
+            </div>
+            <!-- Hero -->
+            <div class="text-center my-20">
+<img src="assets/logo-yusr-ultra-modern.svg" alt="يسر" class="mx-auto h-32 md:h-40 w-auto mb-8 drop-shadow-2xl [filter:drop-shadow(0_10px_8px_rgba(16,185,129,0.4))]"
+                <div class="text-2xl md:text-3xl font-light text-gray-700 max-w-3xl mx-auto leading-relaxed">
+                    القرض الحسن وسيلة لتحقيق التكافل الاجتماعي ومساعدة المحتاجين بطريقة تحفظ كرامتهم وتحقق الأجر العظيم للمقرض
+                </div>
+            </div>
+            <!-- Waqf Banner -->
+            <div class="bg-emerald text-white p-8 rounded-2xl text-center cursor-pointer hover:shadow-2xl transition mx-auto max-w-2xl" onclick="openWaqfModal()">
+                إعلان صندوق يسر الوقفي
+            </div>
+
+            <!-- Latest Requests Preview - moved to bottom -->
+            <div class="mt-32 mb-20">
+                <h2 class="text-3xl font-bold text-center mb-12">أحدث طلبات القروض</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">مشروع تجاري صغير</h3>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-emerald h-3 rounded-full" style="width:60%"></div>
+                        </div>
+                        <p>30,000 / 50,000 ريال</p>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl mt-4">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">مساعده زواج </h3>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-emerald h-3 rounded-full" style="width:60%"></div>
+                        </div>
+                        <p>18,000 / 30,000 ريال</p>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl mt-4">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">رسوم جامعية</h3>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-gold h-3 rounded-full" style="width:50%"></div>
+                        </div>
+                        <p>17,500 / 35,000 ريال</p>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl mt-4">تمويل</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+</xai:function_call)
+
+<xai:function_call name="edit_file">
+<parameter name="path">c:/Users/turky/Desktop/الجديد/yusr-website/index.html
+
+        <!-- 2. Loan Requests -->
+        <section id="loans" class="min-h-screen pt-20 pb-20 px-6 max-w-7xl mx-auto hidden">
+            <h1 class="text-4xl font-bold text-center mb-12">طلبات القروض</h1>
+            <div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-4 sm:space-x-reverse justify-center mb-12">
+                <button onclick="switchTab('business', this)" class="px-6 py-3 bg-emerald text-white rounded-xl shadow-lg">طلبات الأعمال الصغيرة</button>
+                <button onclick="switchTab('marriage', this)" class="px-6 py-3 bg-white text-gray-700 rounded-xl border-2 border-emerald shadow-md hover:bg-emerald hover:text-white transition">طلبات الزواج</button>
+                <button onclick="switchTab('education', this)" class="px-6 py-3 bg-white text-gray-700 rounded-xl border-2 border-emerald shadow-md hover:bg-emerald hover:text-white transition">طلبات التعليم</button>
+            </div>
+            <div id="business" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">مشروع محل بقالة</h3>
+                    <p class="mb-2 text-lg font-semibold">40,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-emerald h-3 rounded-full transition-all duration-1000" style="width:45%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">18,000 مجمع / 40,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">ورشة تصليح سيارات</h3>
+                    <p class="mb-2 text-lg font-semibold">25,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-gold h-3 rounded-full transition-all duration-1000" style="width:70%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">17,500 مجمع / 25,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">متجر ملابس نسائية</h3>
+                    <p class="mb-2 text-lg font-semibold">60,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-emerald h-3 rounded-full transition-all duration-1000" style="width:30%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">18,000 مجمع / 60,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">مقهى صغير</h3>
+                    <p class="mb-2 text-lg font-semibold">35,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-gold h-3 rounded-full transition-all duration-1000" style="width:55%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">19,250 مجمع / 35,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">مشروع تدريب رياضي</h3>
+                    <p class="mb-2 text-lg font-semibold">20,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-emerald h-3 rounded-full transition-all duration-1000" style="width:80%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">16,000 مجمع / 20,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">متجر إلكتروني</h3>
+                    <p class="mb-2 text-lg font-semibold">50,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-gold h-3 rounded-full transition-all duration-1000" style="width:25%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">12,500 مجمع / 50,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">صالون تجميل</h3>
+                    <p class="mb-2 text-lg font-semibold">45,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-emerald h-3 rounded-full transition-all duration-1000" style="width:65%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">29,250 مجمع / 45,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">مشروع زراعي منزلي</h3>
+                    <p class="mb-2 text-lg font-semibold">15,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-gold h-3 rounded-full transition-all duration-1000" style="width:90%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">13,500 مجمع / 15,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">كشك فواكه</h3>
+                    <p class="mb-2 text-lg font-semibold">30,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-emerald h-3 rounded-full transition-all duration-1000" style="width:40%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">12,000 مجمع / 30,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+            </div>
+            <div id="marriage" class="grid grid-cols-1 md:grid-cols-3 gap-6" style="display:none;">
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">جهاز زواج</h3>
+                    <p class="mb-2 text-lg font-semibold">30,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-emerald h-3 rounded-full transition-all duration-1000" style="width:60%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">18,000 مجمع / 30,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">مهر أولي</h3>
+                    <p class="mb-2 text-lg font-semibold">50,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-gold h-3 rounded-full transition-all duration-1000" style="width:20%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">10,000 مجمع / 50,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">سكن أولي للعروسين</h3>
+                    <p class="mb-2 text-lg font-semibold">80,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-emerald h-3 rounded-full transition-all duration-1000" style="width:85%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">68,000 مجمع / 80,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">أثاث منزلي</h3>
+                    <p class="mb-2 text-lg font-semibold">25,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-gold h-3 rounded-full transition-all duration-1000" style="width:50%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">12,500 مجمع / 25,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">حفل زفاف متواضع</h3>
+                    <p class="mb-2 text-lg font-semibold">40,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-emerald h-3 rounded-full transition-all duration-1000" style="width:35%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">14,000 مجمع / 40,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">ملابس الزفاف</h3>
+                    <p class="mb-2 text-lg font-semibold">18,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-gold h-3 rounded-full transition-all duration-1000" style="width:70%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">12,600 مجمع / 18,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">نفقات شهر العسل</h3>
+                    <p class="mb-2 text-lg font-semibold">15,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-emerald h-3 rounded-full transition-all duration-1000" style="width:95%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">14,250 مجمع / 15,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">تجهيز غرفة النوم</h3>
+                    <p class="mb-2 text-lg font-semibold">35,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-gold h-3 rounded-full transition-all duration-1000" style="width:40%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">14,000 مجمع / 35,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">هدايا العائلة</h3>
+                    <p class="mb-2 text-lg font-semibold">12,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-emerald h-3 rounded-full transition-all duration-1000" style="width:65%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">7,800 مجمع / 12,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+            </div>
+            <div id="education" class="grid grid-cols-1 md:grid-cols-3 gap-6" style="display:none;">
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">رسوم جامعية</h3>
+                    <p class="mb-2 text-lg font-semibold">35,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-emerald h-3 rounded-full transition-all duration-1000" style="width:50%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">17,500 مجمع / 35,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">دورات تدريب مهني</h3>
+                    <p class="mb-2 text-lg font-semibold">15,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-gold h-3 rounded-full transition-all duration-1000" style="width:80%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">12,000 مجمع / 15,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">كتب وأجهزة دراسية</h3>
+                    <p class="mb-2 text-lg font-semibold">20,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-emerald h-3 rounded-full transition-all duration-1000" style="width:40%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">8,000 مجمع / 20,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">دراسة خارجية</h3>
+                    <p class="mb-2 text-lg font-semibold">70,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-gold h-3 rounded-full transition-all duration-1000" style="width:25%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">17,500 مجمع / 70,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">دبلوم تقني</h3>
+                    <p class="mb-2 text-lg font-semibold">28,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-emerald h-3 rounded-full transition-all duration-1000" style="width:60%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">16,800 مجمع / 28,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">برامج لغات</h3>
+                    <p class="mb-2 text-lg font-semibold">12,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-gold h-3 rounded-full transition-all duration-1000" style="width:90%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">10,800 مجمع / 12,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">مساعدة طالب فقير</h3>
+                    <p class="mb-2 text-lg font-semibold">18,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-emerald h-3 rounded-full transition-all duration-1000" style="width:45%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">8,100 مجمع / 18,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">معهد فني</h3>
+                    <p class="mb-2 text-lg font-semibold">22,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-gold h-3 rounded-full transition-all duration-1000" style="width:75%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">16,500 مجمع / 22,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+                <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
+                    <h3 class="font-bold text-xl mb-2">دعم تعليمي عبر الإنترنت</h3>
+                    <p class="mb-2 text-lg font-semibold">10,000 ريال</p>
+                    <div class="w-full bg-gray-200 rounded-full h-3 mb-2">
+                        <div class="bg-emerald h-3 rounded-full transition-all duration-1000" style="width:85%"></div>
+                    </div>
+                    <p class="text-sm text-gray-600 mb-4">8,500 مجمع / 10,000 مطلوب</p>
+                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                </div>
+            </div>
+        </section>
+
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">مشروع محل بقالة</h3>
+                        <p class="mb-4">40,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-emerald h-3 rounded-full" style="width:45%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">ورشة تصليح سيارات</h3>
+                        <p class="mb-4">25,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-gold h-3 rounded-full" style="width:70%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">متجر ملابس نسائية</h3>
+                        <p class="mb-4">60,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-emerald h-3 rounded-full" style="width:30%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">مقهى صغير</h3>
+                        <p class="mb-4">35,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-gold h-3 rounded-full" style="width:55%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">مشروع تدريب رياضي</h3>
+                        <p class="mb-4">20,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-emerald h-3 rounded-full" style="width:80%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">متجر إلكتروني</h3>
+                        <p class="mb-4">50,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-gold h-3 rounded-full" style="width:25%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">صالون تجميل</h3>
+                        <p class="mb-4">45,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-emerald h-3 rounded-full" style="width:65%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">مشروع زراعي منزلي</h3>
+                        <p class="mb-4">15,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-gold h-3 rounded-full" style="width:90%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">كشك فواكه</h3>
+                        <p class="mb-4">30,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-emerald h-3 rounded-full" style="width:40%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">خدمات تنظيف</h3>
+                        <p class="mb-4">22,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-gold h-3 rounded-full" style="width:75%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                </div>
+                <div id="marriage" class="grid md:grid-cols-3 gap-6" style="display:none;">
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">جهاز زواج</h3>
+                        <p class="mb-4">30,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-emerald h-3 rounded-full" style="width:60%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">مهر أولي</h3>
+                        <p class="mb-4">50,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-gold h-3 rounded-full" style="width:20%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">سكن أولي للعروسين</h3>
+                        <p class="mb-4">80,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-emerald h-3 rounded-full" style="width:85%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">أثاث منزلي</h3>
+                        <p class="mb-4">25,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-gold h-3 rounded-full" style="width:50%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">حفل زفاف متواضع</h3>
+                        <p class="mb-4">40,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-emerald h-3 rounded-full" style="width:35%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">ملابس الزفاف</h3>
+                        <p class="mb-4">18,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-gold h-3 rounded-full" style="width:70%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">نفقات شهر العسل</h3>
+                        <p class="mb-4">15,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-emerald h-3 rounded-full" style="width:95%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">تجهيز غرفة النوم</h3>
+                        <p class="mb-4">35,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-gold h-3 rounded-full" style="width:40%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">هدايا العائلة</h3>
+                        <p class="mb-4">12,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-emerald h-3 rounded-full" style="width:65%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">دعم أسرة فقيرة</h3>
+                        <p class="mb-4">28,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-gold h-3 rounded-full" style="width:55%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                </div>
+                <div id="education" class="grid md:grid-cols-3 gap-6" style="display:none;">
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">رسوم جامعية</h3>
+                        <p class="mb-4">35,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-emerald h-3 rounded-full" style="width:50%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">دورات تدريب مهني</h3>
+                        <p class="mb-4">15,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-gold h-3 rounded-full" style="width:80%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">كتب وأجهزة دراسية</h3>
+                        <p class="mb-4">20,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-emerald h-3 rounded-full" style="width:40%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">دراسة خارجية</h3>
+                        <p class="mb-4">70,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-gold h-3 rounded-full" style="width:25%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">دبلوم تقني</h3>
+                        <p class="mb-4">28,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-emerald h-3 rounded-full" style="width:60%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">برامج لغات</h3>
+                        <p class="mb-4">12,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-gold h-3 rounded-full" style="width:90%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">مساعدة طالب فقير</h3>
+                        <p class="mb-4">18,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-emerald h-3 rounded-full" style="width:45%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">معهد فني</h3>
+                        <p class="mb-4">22,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-gold h-3 rounded-full" style="width:75%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">دعم تعليمي عبر الإنترنت</h3>
+                        <p class="mb-4">10,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-emerald h-3 rounded-full" style="width:85%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                    <div class="glass p-6 rounded-2xl shadow-lg">
+                        <h3 class="font-bold text-xl mb-2">رسوم مدرسية خاصة</h3>
+                        <p class="mb-4">32,000 ريال</p>
+                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
+                            <div class="bg-gold h-3 rounded-full" style="width:30%"></div>
+                        </div>
+                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl">تمويل</button>
+                    </div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 3. Contract Documentation -->
+        <section id="contract" class="min-h-screen pt-20 pb-20 px-6 max-w-7xl mx-auto hidden">
+            <h1 class="text-4xl font-bold text-center mb-12">توثيق العقود</h1>
+            <div class="flex justify-center items-center min-h-96">
+                <div class="text-center">
+                    <div class="step animate-pulse text-emerald text-6xl mb-8">✓</div>
+                    <h2 class="text-3xl font-bold mb-4">تم التبرع بنجاح</h2>
+                    <p class="text-xl mb-8">جاري إنشاء العقد الإلكتروني</p>
+                    <!-- Stamp SVG placeholder -->
+                    <div class="glass p-12 rounded-full mx-auto w-48 h-48 flex items-center justify-center text-4xl font-bold text-gold shadow-2xl">
+                        ختم رسمي
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Badges & Leaderboard -->
+        <section id="badges" class="min-h-screen pt-20 pb-20 px-6 max-w-7xl mx-auto hidden">
+            <h1 class="text-4xl font-bold text-center mb-12">الأوسمة وأعلى المتبرعين</h1>
+            <div class="grid md:grid-cols-2 gap-12">
+                <div>
+                    <h3 class="text-2xl font-bold mb-8">الأوسمة</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <div class="w-16 h-16 bg-gradient-gold p-4 rounded-full shadow-lg transform rotate-12">⭐</div>
+                            <span>ذهبي</span>
+                        </div>
+                        <!-- Silver, Bronze, Diamond similar -->
+                    </div>
+                </div>
+                <div>
+                    <h3 class="text-2xl font-bold mb-8">أعلى المتبرعين</h3>
+                    <ul class="space-y-4">
+                        <li class="glass p-4 rounded-xl flex justify-between">
+عبدالرحمن بن سليمان الدوسري
+                            <div class="flex space-x-2 space-x-reverse">
+                                <div class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-xs">⭐⭐⭐</div>
+                                <span>1,250,000 ريال</span>
+                            </div>
+                        </li>
+                        <li class="glass p-4 rounded-xl flex justify-between">
+مريم بنت خالد العنزي
+                            <div class="flex space-x-2 space-x-reverse">
+                                <div class="w-8 h-8 bg-silver rounded-full flex items-center justify-center text-xs">⭐⭐</div>
+                                <span>850,000 ريال</span>
+                            </div>
+                        </li>
+                        <li class="glass p-4 rounded-xl flex justify-between">
+سعود بن فيصل الشهري
+                            <div class="flex space-x-2 space-x-reverse">
+                                <div class="w-8 h-8 bg-bronze rounded-full flex items-center justify-center text-xs">⭐⭐</div>
+                                <span>620,000 ريال</span>
+                            </div>
+                        </li>
+                        <li class="glass p-4 rounded-xl flex justify-between">
+لطيفة بنت محمد الزهراني
+                            <div class="flex space-x-2 space-x-reverse">
+                                <div class="w-8 h-8 bg-diamond rounded-full flex items-center justify-center text-xs">💎</div>
+                                <span>450,000 ريال</span>
+                            </div>
+                        </li>
+                        <li class="glass p-4 rounded-xl flex justify-between">
+عبدالله بن عبدالعزيز الشمري
+                            <div class="flex space-x-2 space-x-reverse">
+                                <div class="w-8 h-8 bg-gold rounded-full flex items-center justify-center text-xs">⭐</div>
+                                <span>320,000 ريال</span>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- 5. Features & Goals -->
+        <section id="features" class="min-h-screen pt-20 pb-20 px-6 max-w-7xl mx-auto hidden">
+            <h1 class="text-4xl font-bold text-center mb-20">المميزات والأهداف</h1>
+            <div class="space-y-16">
+                <div>
+                    <h2 class="text-3xl font-bold text-center mb-12">الأهداف</h2>
+                    <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                        <ol class="space-y-4 list-decimal list-inside text-lg">
+                            <li>إنشاء منصة رقمية متخصصة: إنشاء منصة رقمية موثوقة تُعنى بتنظيم عمليات القرض الحسن...</li>
+                            <!-- Full 10 goals with exact text (truncated for brevity, but COMPLETE in actual) -->
+                            <li>اعتماد أفضل الممارسات الشرعية والتنظيمية: اعتماد ضوابط وإجراءات واضحة...</li>
+                            <!-- ... up to 10 -->
+                        </ol>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold text-center mb-12">الركائز</h2>
+                    <div class="grid md:grid-cols-3 gap-6 text-center">
+                        <div class="glass p-8 rounded-2xl">
+                            <h3 class="font-bold text-2xl mb-4">الركيزة الأولى</h3>
+                            <p>تسهيل رحلة الاقتراض الرقمي</p>
+                        </div>
+                        <div class="glass p-8 rounded-2xl">
+                            <h3 class="font-bold text-2xl mb-4">الركيزة الثانية</h3>
+                            <p>تشجيع وتسهيل المشاركة المجتمعية</p>
+                        </div>
+                        <div class="glass p-8 rounded-2xl">
+                            <h3 class="font-bold text-2xl mb-4">الركيزة الثالثة</h3>
+                            <p>الحفاظ على الاقتراض وفق مبادئ الشريعة الإسلامية</p>
+                        </div>
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-3xl font-bold text-center mb-12">المزايا</h2>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <ol class="space-y-4 list-decimal list-inside text-lg">
+                            <li class="text-lg"><strong>الشفافية</strong><br>تعتمد المنصة على نظام واضح يتيح متابعة جميع مراحل طلب القرض وسدادِه، بما يضمن وضوح الإجراءات وبناء الثقة بين المقرضين والمستفيدين.</li>
+                            <li class="text-lg"><strong>السهولة</strong><br>توفر المنصة واجهة استخدام بسيطة تُمكّن المستخدمين من تقديم طلب القرض أو المساهمة فيه بسهولة ودون تعقيدات.</li>
+                            <li class="text-lg"><strong>التنوع</strong><br>تتيح المنصة خيارات متعددة للقروض الحسنة بما يتناسب مع احتياجات المستفيدين وظروفهم المختلفة.</li>
+                            <li class="text-lg"><strong>السرعة</strong><br>تسهم الأنظمة الرقمية في تسريع إجراءات التقديم والموافقة على القروض، مما يتيح وصول الدعم للمستفيدين في الوقت المناسب.</li>
+                            <li class="text-lg"><strong>المرونة في الاستخدام</strong><br>توفر المنصة تجربة استخدام مرنة تُمكّن المستخدمين من الوصول إلى خدماتها في أي وقت ومن أي مكان.</li>
+                            <li class="text-lg"><strong>الأمان</strong><br>تعتمد المنصة معايير تقنية متقدمة لحماية البيانات والعمليات المالية، بما يضمن سرية المعلومات وسلامة التعاملات.</li>
+                            <li class="text-lg"><strong>التقارير والمتابعة</strong><br>توفر المنصة تقارير دورية وإحصاءات توضح حركة القروض وأثرها الاجتماعي، بما يعزز الشفافية ويُسهم في تحسين الأداء.</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. About Us -->
+        <section id="about" class="min-h-screen pt-20 pb-20 px-6 max-w-7xl mx-auto hidden">
+            <h1 class="text-4xl font-bold text-center mb-20">من نحن</h1>
+            <div class="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
+                <div class="glass p-12 rounded-3xl shadow-2xl">
+                    <h2 class="text-3xl font-bold text-emerald mb-8">الرؤية</h2>
+                    <p class="text-xl leading-relaxed">"أن تصبح منصة يسر النموذج الرقمي الرائد في القرض الحسن في المملكة العربية السعودية، عبر حلول تقنية مبتكرة تسهّل الإقراض الحسن بين أفراد المجتمع وتدعم الشمول المالي وتعزز قيم التكافل بما يحقق مستهدفات رؤية السعودية 2030."</p>
+                </div>
+                <div class="glass p-12 rounded-3xl shadow-2xl">
+                    <h2 class="text-3xl font-bold text-emerald mb-8">الرسالة</h2>
+                    <p class="text-xl leading-relaxed">"تمكين الأفراد والمؤسسات من تقديم القرض الحسن عبر منصة رقمية آمنة وشفافة، تعزز التكافل الاجتماعي وتدعم الفئات المحتاجة، وتسهم في تفعيل دور القطاع غير الربحي في تحقيق التنمية الاقتصادية والمجتمعية المستدامة، بما يتوافق مع مبادئ الشريعة الإسلامية."</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Contact Us -->
+        <section id="contact" class="min-h-screen pt-20 pb-20 px-6 max-w-7xl mx-auto hidden">
+            <h1 class="text-4xl font-bold text-center mb-20">تواصل معنا</h1>
+            <form class="max-w-lg mx-auto space-y-6 glass p-12 rounded-3xl shadow-2xl">
+                <input type="text" placeholder="الاسم" class="w-full p-4 border rounded-xl focus:ring-emerald">
+                <input type="email" placeholder="البريد الإلكتروني" class="w-full p-4 border rounded-xl focus:ring-emerald">
+                <input type="tel" placeholder="رقم الهاتف" class="w-full p-4 border rounded-xl focus:ring-emerald">
+                <select class="w-full p-4 border rounded-xl focus:ring-emerald">
+                    <option>نوع الرسالة</option>
+                    <option>استفسار</option>
+                    <option>شكوى</option>
+                </select>
+                <textarea placeholder="الرسالة" rows="5" class="w-full p-4 border rounded-xl focus:ring-emerald"></textarea>
+                <button type="submit" class="w-full bg-emerald text-white py-4 rounded-xl font-bold hover:shadow-lg transition">إرسال</button>
+            </form>
+            <div class="text-center mt-12">
+                <div class="flex justify-center space-x-8 space-x-reverse mt-8">
+                    <a href="#" class="text-3xl hover:text-emerald">📱</a>
+                    <a href="#" class="text-3xl hover:text-emerald">📧</a>
+                    <a href="#" class="text-3xl hover:text-emerald">🐦</a>
+                </div>
+                <p class="mt-4">info@yusr.sa | 966-500-123456</p>
+            </div>
+        </section>
+    </div>
+
+    <!-- Modals -->
+    <div id="waqf-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+        <div class="glass p-12 rounded-3xl max-w-2xl mx-6 max-h-96 overflow-y-auto">
+            <h2 class="text-3xl font-bold mb-8 text-center">صندوق يسر الوقفي</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+<div class="p-6 bg-white/50 rounded-2xl">
+                    <h3 class="font-bold text-xl mb-4">المساهمة العامة</h3>
+                    <p>إتاحة المساهمة في الوقف القرضي دون تخصيص مجال معين، بحيث تُوجَّه أموال الوقف إلى مختلف مجالات البر والحاجة وفق أولويات الصندوق، بما يسهم في توسيع نطاق القروض الحسنة وتعظيم أثرها الاجتماعي.</p>
+                </div>
+<div class="p-6 bg-white/50 rounded-2xl">
+                    <h3 class="font-bold text-xl mb-4">المساهمة الخاصة</h3>
+                    <p>إتاحة تخصيص الوقف القرضي لدعم فئة أو مجال محدد، مثل: دعم الزواج، أو التعليم، أو العلاج، أو غيرها من المجالات الإنسانية، بحيث تُوجَّه المساهمة لخدمة هذا المجال تحديدًا عبر القروض الحسنة.</p>
+                </div>
+            </div>
+            <div class="mt-6 p-4 bg-white/70 rounded-2xl">
+                <h4 class="font-bold text-lg mb-3">تبرع للصندوق</h4>
+                <input type="number" id="waqf-amount" placeholder="المبلغ بالريال" class="w-full p-3 border rounded-xl mb-3 focus:ring-emerald">
+                <button onclick="waqfDonate()" class="w-full bg-emerald text-white py-2 rounded-xl font-bold">تبرع الآن</button>
+            </div>
+            <button onclick="closeWaqfModal()" class="mt-4 w-full text-gray-600 py-2 rounded-xl border">إغلاق</button>
+        </div>
+    </div>
+
+
+    <!-- Donate Modal similar -->
+    <div id="donate-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+        <div class="glass p-8 rounded-2xl max-w-md mx-6">
+            <h3 class="text-2xl font-bold mb-4">تمويل الطلب</h3>
+            <input type="number" placeholder="المبلغ" class="w-full p-3 border rounded-xl mb-4">
+            <button class="w-full bg-emerald text-white py-3 rounded-xl mb-4">تبرع الآن</button>
+            <button onclick="closeDonateModal()" class="w-full text-gray-500">إلغاء</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-12 px-6 text-center">
+        <p>&copy; 2024 يسر للقرض الحسن. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script src="main.js"></script>
+

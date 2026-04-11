@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>توثيق العقود | يسر للقرض الحسن</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 'cairo': ['Cairo', 'sans-serif'] },
+                    colors: { emerald: '#10B981', gold: '#F59E0B' }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+        .glass { backdrop-filter: blur(10px); background: rgba(255,255,255,0.3); }
+        @keyframes stampGlow { 0%, 100% { box-shadow: 0 0 20px rgba(16,185,129,0.5); } 50% { box-shadow: 0 0 40px rgba(16,185,129,0.8); } }
+        .stamp-glow { animation: stampGlow 2s infinite; }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-gray-50 to-white min-h-screen pt-20">
+    <!-- Header -->
+    <header class="glass shadow-lg fixed w-full z-50 top-0 py-4 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <img src="assets/logo-yusr-modern.svg" alt="يسر" class="h-12 w-auto">
+            <nav>
+                <a href="index.html" class="mr-6 hover:text-emerald transition">الرئيسية</a>
+
+                <a href="contract.html" class="text-emerald font-bold">توثيق العقود</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-4xl mx-auto px-6 py-20 text-center">
+        <h1 class="text-4xl md:text-5xl font-bold text-emerald mb-16">توثيق العقود الإلكترونية</h1>
+        
+        <!-- Animated Steps -->
+        <div class="space-y-12 mb-20">
+            <div class="flex items-center justify-center space-x-8 space-x-reverse">
+                <div class="w-24 h-24 bg-emerald/20 rounded-full flex items-center justify-center text-3xl font-bold text-emerald animate-bounce">1</div>
+                <div>
+                    <h2 class="text-2xl font-bold mb-2">تم التبرع بنجاح</h2>
+                    <p class="text-lg text-gray-600 max-w-md mx-auto">لقد تم تسجيل تبرعك بنجاح في النظام</p>
+                </div>
+            </div>
+            <div class="flex items-center justify-center space-x-8 space-x-reverse">
+                <div class="w-24 h-24 bg-gold/30 rounded-full flex items-center justify-center text-3xl font-bold text-gold animate-pulse">2</div>
+                <div>
+                    <h2 class="text-2xl font-bold mb-2">جاري إنشاء العقد</h2>
+                    <p class="text-lg text-gray-600 max-w-md mx-auto">يتم إعداد العقد القانوني الإلكتروني وفق الضوابط الشرعية</p>
+                </div>
+            </div>
+            <div class="flex items-center justify-center space-x-8 space-x-reverse">
+                <div class="w-24 h-24 bg-emerald rounded-full flex items-center justify-center text-3xl font-bold text-white shadow-2xl stamp-glow">✓</div>
+                <div>
+                    <h2 class="text-2xl font-bold mb-2">تم توثيق العقد والصك</h2>
+                    <p class="text-lg text-gray-600 max-w-md mx-auto">تم إصدار الصك الإلكتروني الرسمي وتوثيق العقد</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Digital Certificate -->
+        <div class="glass p-12 rounded-3xl shadow-2xl max-w-3xl mx-auto mb-12 border-4 border-emerald/30">
+            <h3 class="text-3xl font-bold text-emerald mb-8 text-center">الصك الإلكتروني</h3>
+            <div class="text-6xl font-bold text-gold mb-8 text-center animate-pulse">📜</div>
+            <p class="text-xl mb-4">تم توثيق عقد القرض الحسن رقم: <span class="font-bold text-emerald">#YUSR-2024-001</span></p>
+            <p class="text-lg mb-8">التاريخ: <span class="font-bold">12/10/1446 هـ</span></p>
+            <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-r from-emerald to-gold flex items-center justify-center text-4xl font-bold shadow-2xl stamp-glow mb-4">
+                ختم رسمي
+            </div>
+            <p class="text-sm text-gray-500">صك إلكتروني موثق وفق الأنظمة الشرعية والتنظيمية</p>
+        </div>
+
+        <a href="index.html" class="inline-block bg-emerald text-white px-12 py-4 rounded-xl font-bold text-xl hover:shadow-2xl transition transform hover:-translate-y-1">
+            العودة للرئيسية
+        </a>
+    </main>
+
+    <script>
+        // Auto-scroll animation for steps
+        window.addEventListener('load', () => {
+            const steps = document.querySelectorAll('div[class*="flex items-center"]');
+            steps.forEach((step, index) => {
+                setTimeout(() => {
+                    step.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }, index * 3000);
+            });
+        });
+    </script>
+</body>
+</html>

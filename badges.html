@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الأوسمة | يسر للقرض الحسن</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 'cairo': ['Cairo', 'sans-serif'] },
+                    colors: { emerald: '#10B981', gold: '#F59E0B', silver: '#C0C0C0', bronze: '#CD7F32', diamond: '#B9F2FF' }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+        .glass { backdrop-filter: blur(10px); background: rgba(255,255,255,0.3); }
+        .badge-3d { transition: all 0.3s ease; }
+        .badge-3d:hover { transform: translateY(-10px) rotateY(10deg); box-shadow: 0 20px 40px rgba(0,0,0,0.3); }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-emerald/10 to-gray-50 min-h-screen pt-20">
+    <!-- Header -->
+    <header class="glass shadow-lg fixed w-full z-50 top-0 py-4 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <img src="assets/logo-yusr-modern.svg" alt="يسر" class="h-12 w-auto">
+            <nav>
+                <a href="index.html" class="mr-6 hover:text-emerald transition">الرئيسية</a>
+
+                <a href="badges.html" class="text-emerald font-bold">الأوسمة</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Leaderboard & Badges -->
+    <main class="max-w-6xl mx-auto px-6 py-20">
+        <h1 class="text-4xl md:text-5xl font-bold text-center mb-20 bg-gradient-to-r from-emerald to-gold bg-clip-text text-transparent">الأوسمة</h1>
+        
+        <div class="mx-auto max-w-4xl">
+            <!-- Badges Section -->
+            <div class="glass p-12 rounded-3xl shadow-2xl">
+                <h2 class="text-3xl font-bold text-emerald mb-12 text-center">الأوسمة المتاحة</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="text-center badge-3d">
+                        <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-gold to-yellow-500 flex items-center justify-center text-4xl shadow-2xl mb-4 badge-3d">
+                            ⭐⭐⭐
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">الذهبي</h3>
+                        <p class="text-lg text-gray-600">أكثر من مليون ريال</p>
+                    </div>
+                    <div class="text-center badge-3d">
+                        <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-silver to-gray-300 flex items-center justify-center text-4xl shadow-2xl mb-4 badge-3d">
+                            ⭐⭐
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">الفضي</h3>
+                        <p class="text-lg text-gray-600">500,000 - 1,000,000 ريال</p>
+                    </div>
+                    <div class="text-center badge-3d">
+                        <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-bronze to-orange-500 flex items-center justify-center text-4xl shadow-2xl mb-4 badge-3d">
+                            ⭐
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">البرونزي</h3>
+                        <p class="text-lg text-gray-600">100,000 - 500,000 ريال</p>
+                    </div>
+                    <div class="text-center badge-3d">
+                        <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-br from-diamond to-blue-300 flex items-center justify-center text-4xl shadow-2xl mb-4 badge-3d">
+                            💎
+                        </div>
+                        <h3 class="text-2xl font-bold mb-2">الماسي</h3>
+                        <p class="text-lg text-gray-600">تبرعات وقفية مستمرة</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="text-center">
+            <a href="index.html" class="inline-block bg-emerald text-white px-12 py-4 rounded-xl font-bold text-xl hover:shadow-2xl transition transform hover:-translate-y-1">
+                العودة للرئيسية
+            </a>
+        </div>
+    </main>
+</body>
+</html>

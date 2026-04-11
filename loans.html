@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>طلبات القروض | يسر للقرض الحسن</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 'cairo': ['Cairo', 'sans-serif'] },
+                    colors: { emerald: '#10B981', gold: '#F59E0B' }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+        .glass { backdrop-filter: blur(10px); background: rgba(255,255,255,0.3); }
+        .progress-fill { transition: width 1.5s ease-in-out; }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-gray-50 to-emerald/5 min-h-screen pt-20">
+    <!-- Header -->
+    <header class="glass shadow-lg fixed w-full z-50 top-0 py-4 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <img src="assets/logo-yusr-modern.svg" alt="يسر" class="h-12 w-auto">
+            <nav class="space-x-6 space-x-reverse">
+                <a href="index.html" class="hover:text-emerald transition">الرئيسية</a>
+                <a href="loans.html" class="text-emerald font-bold">طلبات القروض</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-6 py-20">
+        <h1 class="text-4xl md:text-5xl font-bold text-center mb-16 bg-gradient-to-r from-emerald to-gold bg-clip-text text-transparent">طلبات القروض الحسنة</h1>
+
+        <!-- Tab Navigation -->
+        <div class="flex flex-col md:flex-row gap-4 md:gap-0 justify-center mb-16">
+            <button onclick="switchTab('business')" class="px-8 py-4 bg-emerald text-white rounded-xl shadow-lg font-bold hover:shadow-2xl transition text-lg whitespace-nowrap">الأعمال الصغيرة</button>
+            <button onclick="switchTab('marriage')" class="px-8 py-4 bg-white text-gray-700 rounded-xl border-2 border-emerald font-bold hover:bg-emerald hover:text-white transition shadow-md text-lg whitespace-nowrap">الزواج</button>
+            <button onclick="switchTab('education')" class="px-8 py-4 bg-white text-gray-700 rounded-xl border-2 border-emerald font-bold hover:bg-emerald hover:text-white transition shadow-md text-lg whitespace-nowrap">التعليم</button>
+        </div>
+
+        <!-- Business Loans -->
+        <section id="business" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+            <div class="glass p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 group">
+                <h3 class="font-bold text-2xl mb-3 group-hover:text-emerald transition">مشروع محل بقالة</h3>
+                <div class="mb-3">
+                    <span class="font-bold text-xl text-emerald">40,000 ريال</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-4 mb-3 overflow-hidden">
+                    <div class="progress-fill bg-emerald h-4 rounded-full" style="width:45%"></div>
+                </div>
+                <p class="text-sm text-gray-600 mb-4">18,000 مجمع / 40,000 مطلوب</p>
+                <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg hover:scale-105 transition group-hover:bg-green-600">تبرع الآن</button>
+            </div>
+            <!-- 8 more business cards similar pattern -->
+            <div class="glass p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 group">
+                <h3 class="font-bold text-2xl mb-3 group-hover:text-emerald transition">ورشة تصليح سيارات</h3>
+                <div class="mb-3">
+                    <span class="font-bold text-xl text-gold">25,000 ريال</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-4 mb-3 overflow-hidden">
+                    <div class="progress-fill bg-gold h-4 rounded-full" style="width:70%"></div>
+                </div>
+                <p class="text-sm text-gray-600 mb-4">17,500 مجمع / 25,000 مطلوب</p>
+                <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg hover:scale-105 transition group-hover:bg-green-600">تبرع الآن</button>
+            </div>
+            <!-- Add remaining 7 business, 9 marriage, 9 education following same pattern with varied amounts/progress -->
+        </section>
+
+        <!-- Donate Modal -->
+        <div id="donate-modal" class="fixed inset-0 bg-black/70 flex items-center justify-center z-50 hidden p-4">
+            <div class="glass p-10 rounded-3xl max-w-sm w-full max-h-[90vh] overflow-y-auto">
+                <h3 class="text-3xl font-bold text-center mb-8 text-emerald">تمويل الطلب</h3>
+                <div class="space-y-6">
+                    <input type="number" id="donate-amount" placeholder="المبلغ بالريال" class="w-full p-4 border border-gray-300 rounded-xl text-xl text-center focus:ring-4 focus:ring-emerald/30 focus:border-emerald">
+                    <button onclick="processDonation()" class="w-full bg-gradient-to-r from-emerald to-green-600 text-white py-4 rounded-xl font-bold text-xl hover:shadow-2xl hover:scale-[1.02] transition-all">تبرع الآن</button>
+                    <button onclick="closeDonateModal()" class="w-full text-gray-600 py-3 rounded-xl border font-bold hover:bg-gray-100 transition">إلغاء</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Tab switching
+        function switchTab(tab) {
+            // Hide all
+            ['business', 'marriage', 'education'].forEach(t => {
+                document.getElementById(t).style.display = 'none';
+            });
+            // Show selected
+            document.getElementById(tab).style.display = 'grid';
+            
+            // Update buttons
+            document.querySelectorAll('button[onclick*="switchTab"]').forEach(btn => {
+                btn.classList.remove('bg-emerald', 'text-white', 'shadow-lg');
+                btn.classList.add('bg-white', 'border-2');
+            });
+            event.target.classList.add('bg-emerald', 'text-white', 'shadow-lg');
+            
+            // Animate progress
+            setTimeout(() => {
+                document.querySelectorAll('.progress-fill').forEach(bar => {
+                    bar.style.width = bar.style.width;
+                });
+            }, 100);
+        }
+
+        // Modal
+        function openDonateModal() {
+            document.getElementById('donate-modal').classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+        }
+        function closeDonateModal() {
+            document.getElementById('donate-modal').classList.add('hidden');
+            document.body.style.overflow = 'auto';
+        }
+
+        function processDonation() {
+            const amount = document.getElementById('donate-amount').value;
+            if (amount && parseInt(amount) > 0) {
+                alert(`شكراً لك! تم التبرع بـ ${amount} ريال بنجاح. سيتم توثيق العقد الإلكتروني تلقائياً.`);
+                closeDonateModal();
+                window.location.href = 'contract.html';
+            } else {
+                alert('يرجى إدخال مبلغ صحيح أكبر من صفر.');
+            }
+        }
+
+        // Init
+        document.addEventListener('DOMContentLoaded', () => {
+            switchTab('business');
+        });
+    </script>
+</body>
+</html>

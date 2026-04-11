@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>من نحن | يسر للقرض الحسن</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { 'cairo': ['Cairo', 'sans-serif'] },
+                    colors: { emerald: '#10B981', gold: '#F59E0B' }
+                }
+            }
+        }
+    </script>
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+        .glass { backdrop-filter: blur(10px); background: rgba(255,255,255,0.3); }
+    </style>
+</head>
+<body class="bg-gradient-to-b from-gray-50 to-white min-h-screen pt-20">
+    <!-- Header -->
+    <header class="glass shadow-lg fixed w-full z-50 top-0 py-4 px-6">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            <img src="assets/logo-yusr-modern.svg" alt="يسر" class="h-12 w-auto">
+            <nav>
+                <a href="index.html" class="mr-6 hover:text-emerald transition">الرئيسية</a>
+                <a href="about.html" class="text-emerald font-bold">من نحن</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-6 py-20">
+        <div class="text-center mb-24">
+            <h1 class="text-4xl md:text-6xl font-bold bg-gradient-to-l from-emerald to-gold bg-clip-text text-transparent mb-8">من نحن</h1>
+            <div class="glass p-8 rounded-2xl inline-block">
+                <p class="text-xl text-gray-700 max-w-3xl mx-auto">المنصة الرائدة للقرض الحسن في المملكة العربية السعودية</p>
+            </div>
+        </div>
+
+        <!-- Vision & Mission -->
+        <div class="grid lg:grid-cols-2 gap-16 mb-24">
+            <div class="glass p-12 rounded-3xl shadow-2xl hover:shadow-3xl transition">
+                <div class="w-24 h-24 bg-emerald/30 rounded-2xl flex items-center justify-center mx-auto mb-8">
+                    <span class="text-3xl font-bold text-emerald">👁️</span>
+                </div>
+                <h2 class="text-3xl font-bold text-emerald mb-8">الرؤية</h2>
+                <p class="text-xl leading-relaxed text-gray-700">"أن تصبح منصة يسر النموذج الرقمي الرائد في القرض الحسن في المملكة العربية السعودية، عبر حلول تقنية مبتكرة تسهّل الإقراض الحسن بين أفراد المجتمع وتدعم الشمول المالي وتعزز قيم التكافل بما يحقق مستهدفات رؤية السعودية 2030."</p>
+            </div>
+
+            <div class="glass p-12 rounded-3xl shadow-2xl hover:shadow-3xl transition">
+                <div class="w-24 h-24 bg-gold/30 rounded-2xl flex items-center justify-center mx-auto mb-8">
+                    <span class="text-3xl font-bold text-gold">💌</span>
+                </div>
+                <h2 class="text-3xl font-bold text-emerald mb-8">الرسالة</h2>
+                <p class="text-xl leading-relaxed text-gray-700">"تمكين الأفراد والمؤسسات من تقديم القرض الحسن عبر منصة رقمية آمنة وشفافة، تعزز التكافل الاجتماعي وتدعم الفئات المحتاجة، وتسهم في تفعيل دور القطاع غير الربحي في تحقيق التنمية الاقتصادية والمجتمعية المستدامة، بما يتوافق مع مبادئ الشريعة الإسلامية."</p>
+            </div>
+        </div>
+
+        <!-- Values Section -->
+        <section class="mb-24">
+            <h2 class="text-3xl font-bold text-emerald mb-12 text-center">قيمنا الأساسية</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="glass p-10 rounded-2xl text-center hover:scale-105 transition">
+                    <div class="w-20 h-20 bg-emerald/20 rounded-2xl mx-auto flex items-center justify-center mb-6">
+                        <span class="text-2xl">🔒</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">الشفافية</h3>
+                    <p>كل عملية واضحة ومتاحة للمتابعة</p>
+                </div>
+                <div class="glass p-10 rounded-2xl text-center hover:scale-105 transition">
+                    <div class="w-20 h-20 bg-gold/20 rounded-2xl mx-auto flex items-center justify-center mb-6">
+                        <span class="text-2xl">⚖️</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">الامتثال الشرعي</h3>
+                    <p>وفق أحكام الشريعة الإسلامية</p>
+                </div>
+                <div class="glass p-10 rounded-2xl text-center hover:scale-105 transition">
+                    <div class="w-20 h-20 bg-emerald/20 rounded-2xl mx-auto flex items-center justify-center mb-6">
+                        <span class="text-2xl">🛡️</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-4">الأمان</h3>
+                    <p>حماية كاملة لبيانات المستخدمين</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="text-center">
+            <a href="index.html" class="inline-block bg-emerald text-white px-12 py-4 rounded-xl font-bold text-xl hover:shadow-2xl transition transform hover:-translate-y-1">
+                ابدأ التبرع الآن
+            </a>
+        </div>
+    </main>
+</body>
+</html>
