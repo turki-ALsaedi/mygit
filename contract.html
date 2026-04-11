@@ -42,13 +42,16 @@
         
         <!-- Animated Steps -->
         <div class="space-y-12 mb-20">
+            <div id="donation-summary" class="glass p-6 rounded-2xl mb-8 text-center max-w-2xl mx-auto">
+                <h3 class="text-2xl font-bold text-emerald mb-2">ملخص التبرع</h3>
+                <div id="contract-context" class="text-xl font-bold text-gray-800 mb-2"></div>
+                <div id="contract-amount" class="text-3xl font-bold text-gold mb-4"></div>
+                <p class="text-lg text-gray-600">تم تسجيل تبرعك بنجاح في النظام</p>
+            </div>
             <div class="flex items-center justify-center space-x-8 space-x-reverse">
                 <div class="w-24 h-24 bg-emerald/20 rounded-full flex items-center justify-center text-3xl font-bold text-emerald animate-bounce">1</div>
                 <div>
                     <h2 class="text-2xl font-bold mb-2">تم التبرع بنجاح</h2>
-                    <p class="text-lg text-gray-600 max-w-md mx-auto">لقد تم تسجيل تبرعك بنجاح في النظام</p>
-                </div>
-            </div>
             <div class="flex items-center justify-center space-x-8 space-x-reverse">
                 <div class="w-24 h-24 bg-gold/30 rounded-full flex items-center justify-center text-3xl font-bold text-gold animate-pulse">2</div>
                 <div>
@@ -69,8 +72,8 @@
         <div class="glass p-12 rounded-3xl shadow-2xl max-w-3xl mx-auto mb-12 border-4 border-emerald/30">
             <h3 class="text-3xl font-bold text-emerald mb-8 text-center">الصك الإلكتروني</h3>
             <div class="text-6xl font-bold text-gold mb-8 text-center animate-pulse">📜</div>
-            <p class="text-xl mb-4">تم توثيق عقد القرض الحسن رقم: <span class="font-bold text-emerald">#YUSR-2024-001</span></p>
-            <p class="text-lg mb-8">التاريخ: <span class="font-bold">12/10/1446 هـ</span></p>
+#YUSR-2026-001
+            <p class="text-lg mb-8">التاريخ: <span class="font-bold">12/10/1447 هـ</span></p>
             <div class="w-32 h-32 mx-auto rounded-full bg-gradient-to-r from-emerald to-gold flex items-center justify-center text-4xl font-bold shadow-2xl stamp-glow mb-4">
                 ختم رسمي
             </div>
@@ -82,7 +85,16 @@
         </a>
     </main>
 
-    <script>
+<script>
+        // Load donation context
+        document.addEventListener('DOMContentLoaded', () => {
+            const context = localStorage.getItem('yusrDonationContext') || 'تبرع عام';
+            const amount = localStorage.getItem('yusrDonationAmount') || '500';
+            
+            document.getElementById('contract-context').textContent = context;
+            document.getElementById('contract-amount').textContent = `${parseInt(amount).toLocaleString()} ريال`;
+        });
+
         // Auto-scroll animation for steps
         window.addEventListener('load', () => {
             const steps = document.querySelectorAll('div[class*="flex items-center"]');

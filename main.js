@@ -2,9 +2,22 @@
 
 // Show section navigation
 function showSection(id) {
+  // Hide all sections
   document.querySelectorAll('#sections > section').forEach(s => s.classList.add('hidden'));
-  document.getElementById(id).classList.remove('hidden');
-  if (id === 'loans') switchTab('business', null); // Default to business tab
+  // Show target
+  const targetSection = document.getElementById(id);
+  if (targetSection) {
+    targetSection.classList.remove('hidden');
+  }
+  // Close previous modals/tabs if open
+  ['waqf-modal', 'donate-modal'].forEach(modal => {
+    const modalEl = document.getElementById(modal);
+    if (modalEl && !modalEl.classList.contains('hidden')) {
+      modalEl.classList.add('hidden');
+      document.body.style.overflow = 'auto';
+    }
+  });
+  if (id === 'loans') switchTab('business', null);
 }
 
 // Modal controls
@@ -14,8 +27,19 @@ function openWaqfModal() {
 function closeWaqfModal() {
   document.getElementById('waqf-modal').classList.add('hidden');
 }
+function initiateDonation() {
+  let amount = prompt('أدخل مبلغ التبرع بالريال (افتراضي 500):') || '500';
+  amount = parseInt(amount);
+  if (amount > 0) {
+    localStorage.setItem('yusrDonationAmount', amount);
+    window.location.href = 'payments.html';
+  } else {
+    alert('يرجى إدخال مبلغ صحيح.');
+  }
+}
+
 function openDonateModal() {
-  document.getElementById('donate-modal').classList.remove('hidden');
+  initiateDonation();
 }
 function closeDonateModal() {
   document.getElementById('donate-modal').classList.add('hidden');
@@ -130,38 +154,65 @@ document.addEventListener('DOMContentLoaded', () => {
   }
   
   // Donate modal enhanced
-  const donateBtn = document.querySelector('#donate-modal button:nth-of-type(2)');
-  if (donateBtn) {
-    donateBtn.onclick = () => {
-      const amount = parseInt(document.querySelector('#donate-modal input').value);
-      if (amount && amount > 0) {
-        alert(`شكراً لك! تم التبرع بـ ${amount} ريال بنجاح. سيتم توثيق العقد الإلكتروني تلقائياً.`);
-        closeDonateModal();
-        window.location.href = 'contract.html';
-      } else {
-        alert('يرجى إدخال مبلغ صحيح أكبر من صفر.');
-      }
-    };
-  }
+// Old donate modal handler deprecated - now redirects to payments.html
   
   // Waqf validation
 });
 
-// Waqf donate with animation
-function waqfDonate() {
-  const amount = parseInt(document.getElementById('waqf-amount').value);
-  if (amount && amount > 0) {
-    document.querySelector('#waqf-modal button').textContent = 'جاري التبرع...';
+// Requests data for dropdowns
+const yusrRequests = [
+  {id: 'business-grocery', name: 'مشروع محل بقالة', amount: 40000, category: 'business'},
+  {id: 'business-workshop', name: 'ورشة تصليح سيارات', amount: 25000, category: 'business'},
+  {id: 'marriage-dowry', name: 'جهاز زواج', amount: 30000, category: 'marriage'},
+  {id: 'education-university', name: 'رسوم جامعية', amount: 35000, category: 'education'},
+  {id: 'general', name: 'تبرع عام للصندوق', amount: 0, category: 'general'}
+];
+
+// Enhanced waqf donate
+function waqfDonate(type = 'general', customRequest = '') {
+  const amountInput = document.getElementById('waqf-amount');
+  const amount = parseInt(amountInput.value) || 500;
+  
+  if (amount > 0) {
+    const context = type === 'specific' 
+      ? `خاص لطلب: ${customRequest || 'غير محدد'}`
+      : 'عام لصندوق يسر الوقفي';
+    
+    localStorage.setItem('yusrDonationAmount', amount);
+    localStorage.setItem('yusrDonationContext', context);
+    
+    const btn = document.querySelector('#waqf-modal button[type="button"]:last-child') || event.target;
+    btn.textContent = 'جاري الانتقال للدفع...';
+    
     setTimeout(() => {
-      alert(`ماشاء الله! تم التبرع بـ ${amount} ريال لصندوق يسر الوقفي. جزاك الله خيراً وبارك في مالك.`);
-      closeWaqfModal();
-      document.getElementById('waqf-amount').value = '';
-      document.querySelector('#waqf-modal button').textContent = 'إغلاق';
+      alert(`بارك الله فيك! تبرعك الوقفي (${context}) بـ ${amount} ريال جاهز للدفع.`);
+      window.location.href = 'waqf-payments.html';
     }, 1500);
   } else {
     alert('يرجى إدخال مبلغ صحيح.');
   }
 }
+
+// Enhanced donation for loans/specific
+function initiateDonation(requestName = '') {
+  let amount = prompt(`أدخل مبلغ التبرع لـ "${requestName || 'الطلب'}" بالريال (افتراضي 500):`) || '500';
+  amount = parseInt(amount);
+  
+  if (amount > 0) {
+    const context = requestName ? `تمويل طلب: ${requestName}` : 'تبرع عام';
+    localStorage.setItem('yusrDonationAmount', amount);
+    localStorage.setItem('yusrDonationContext', context);
+    window.location.href = requestName.includes('وقفي') ? 'waqf-payments.html' : 'payments.html';
+  } else {
+    alert('يرجى إدخال مبلغ صحيح.');
+  }
+}
+
+// Update openDonateModal to use initiateDonation
+function openDonateModal(requestName = '') {
+  initiateDonation(requestName);
+}
+
 
 
 

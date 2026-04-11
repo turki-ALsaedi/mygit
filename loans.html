@@ -56,7 +56,40 @@
                     <div class="progress-fill bg-emerald h-4 rounded-full" style="width:45%"></div>
                 </div>
                 <p class="text-sm text-gray-600 mb-4">18,000 مجمع / 40,000 مطلوب</p>
-                <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg hover:scale-105 transition group-hover:bg-green-600">تبرع الآن</button>
+                <button onclick="initiateDonation('مشروع محل بقالة')" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg hover:scale-105 transition group-hover:bg-green-600">تبرع الآن</button>
+            </div>
+            <div class="glass p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 group">
+                <h3 class="font-bold text-2xl mb-3 group-hover:text-emerald transition">ورشة تصليح سيارات</h3>
+                <div class="mb-3">
+                    <span class="font-bold text-xl text-gold">25,000 ريال</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-4 mb-3 overflow-hidden">
+                    <div class="progress-fill bg-gold h-4 rounded-full" style="width:70%"></div>
+                </div>
+                <p class="text-sm text-gray-600 mb-4">17,500 مجمع / 25,000 مطلوب</p>
+                <button onclick="initiateDonation('ورشة تصليح سيارات')" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg hover:scale-105 transition group-hover:bg-green-600">تبرع الآن</button>
+            </div>
+            <div class="glass p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 group">
+                <h3 class="font-bold text-2xl mb-3 group-hover:text-emerald transition">جهاز زواج</h3>
+                <div class="mb-3">
+                    <span class="font-bold text-xl text-emerald">30,000 ريال</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-4 mb-3 overflow-hidden">
+                    <div class="progress-fill bg-emerald h-4 rounded-full" style="width:60%"></div>
+                </div>
+                <p class="text-sm text-gray-600 mb-4">18,000 مجمع / 30,000 مطلوب</p>
+                <button onclick="initiateDonation('جهاز زواج')" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg hover:scale-105 transition group-hover:bg-green-600">تبرع الآن</button>
+            </div>
+            <div class="glass p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 group">
+                <h3 class="font-bold text-2xl mb-3 group-hover:text-emerald transition">رسوم جامعية</h3>
+                <div class="mb-3">
+                    <span class="font-bold text-xl text-gold">35,000 ريال</span>
+                </div>
+                <div class="w-full bg-gray-200 rounded-full h-4 mb-3 overflow-hidden">
+                    <div class="progress-fill bg-gold h-4 rounded-full" style="width:50%"></div>
+                </div>
+                <p class="text-sm text-gray-600 mb-4">17,500 مجمع / 35,000 مطلوب</p>
+                <button onclick="initiateDonation('رسوم جامعية')" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg hover:scale-105 transition group-hover:bg-green-600">تبرع الآن</button>
             </div>
             <!-- 8 more business cards similar pattern -->
             <div class="glass p-8 rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 group">
@@ -68,7 +101,7 @@
                     <div class="progress-fill bg-gold h-4 rounded-full" style="width:70%"></div>
                 </div>
                 <p class="text-sm text-gray-600 mb-4">17,500 مجمع / 25,000 مطلوب</p>
-                <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg hover:scale-105 transition group-hover:bg-green-600">تبرع الآن</button>
+                <button onclick="initiateDonation()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg hover:scale-105 transition group-hover:bg-green-600">تبرع الآن</button>
             </div>
             <!-- Add remaining 7 business, 9 marriage, 9 education following same pattern with varied amounts/progress -->
         </section>
@@ -121,16 +154,10 @@
             document.body.style.overflow = 'auto';
         }
 
-        function processDonation() {
-            const amount = document.getElementById('donate-amount').value;
-            if (amount && parseInt(amount) > 0) {
-                alert(`شكراً لك! تم التبرع بـ ${amount} ريال بنجاح. سيتم توثيق العقد الإلكتروني تلقائياً.`);
-                closeDonateModal();
-                window.location.href = 'contract.html';
-            } else {
-                alert('يرجى إدخال مبلغ صحيح أكبر من صفر.');
-            }
-        }
+// processDonation deprecated - use initiateDonation()
+function processDonation(requestName) {
+  initiateDonation(requestName);
+}
 
         // Init
         document.addEventListener('DOMContentLoaded', () => {

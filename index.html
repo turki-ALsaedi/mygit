@@ -33,7 +33,8 @@
     <!-- Navbar -->
     <nav class="glass shadow-lg fixed w-full z-50 top-0 py-4 px-6">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
-<img src="assets/logo-yusr-ultra-modern.svg" alt="يسر" class="h-12 w-auto">
+<img src="assets/logo.svg" alt="يسر" class="h-12 w-auto">
+
             <ul class="flex space-x-6 space-x-reverse">
                 <li><button onclick="showSection('home')" class="hover:text-emerald transition">الرئيسية</button></li>
                 <li><button onclick="showSection('loans')" class="hover:text-emerald transition">طلبات القروض</button></li>
@@ -57,7 +58,8 @@
             </div>
             <!-- Hero -->
             <div class="text-center my-20">
-<img src="assets/logo-yusr-ultra-modern.svg" alt="يسر" class="mx-auto h-32 md:h-40 w-auto mb-8 drop-shadow-2xl [filter:drop-shadow(0_10px_8px_rgba(16,185,129,0.4))]"
+<img src="assets/logo.svg" alt="يسر" class="mx-auto h-32 md:h-40 w-auto mb-8 drop-shadow-2xl [filter:drop-shadow(0_10px_8px_rgba(16,185,129,0.4))]" />
+
                 <div class="text-2xl md:text-3xl font-light text-gray-700 max-w-3xl mx-auto leading-relaxed">
                     القرض الحسن وسيلة لتحقيق التكافل الاجتماعي ومساعدة المحتاجين بطريقة تحفظ كرامتهم وتحقق الأجر العظيم للمقرض
                 </div>
@@ -67,36 +69,6 @@
                 إعلان صندوق يسر الوقفي
             </div>
 
-            <!-- Latest Requests Preview - moved to bottom -->
-            <div class="mt-32 mb-20">
-                <h2 class="text-3xl font-bold text-center mb-12">أحدث طلبات القروض</h2>
-                <div class="grid md:grid-cols-3 gap-6">
-                    <div class="glass p-6 rounded-2xl shadow-lg">
-                        <h3 class="font-bold text-xl mb-2">مشروع تجاري صغير</h3>
-                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
-                            <div class="bg-emerald h-3 rounded-full" style="width:60%"></div>
-                        </div>
-                        <p>30,000 / 50,000 ريال</p>
-                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl mt-4">تمويل</button>
-                    </div>
-                    <div class="glass p-6 rounded-2xl shadow-lg">
-                        <h3 class="font-bold text-xl mb-2">مساعده زواج </h3>
-                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
-                            <div class="bg-emerald h-3 rounded-full" style="width:60%"></div>
-                        </div>
-                        <p>18,000 / 30,000 ريال</p>
-                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl mt-4">تمويل</button>
-                    </div>
-                    <div class="glass p-6 rounded-2xl shadow-lg">
-                        <h3 class="font-bold text-xl mb-2">رسوم جامعية</h3>
-                        <div class="w-full bg-gray-200 rounded-full h-3 mb-4">
-                            <div class="bg-gold h-3 rounded-full" style="width:50%"></div>
-                        </div>
-                        <p>17,500 / 35,000 ريال</p>
-                        <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-2 rounded-xl mt-4">تمويل</button>
-                    </div>
-                </div>
-            </div>
         </section>
 
 </xai:function_call)
@@ -120,7 +92,7 @@
                         <div class="bg-emerald h-3 rounded-full transition-all duration-1000" style="width:45%"></div>
                     </div>
                     <p class="text-sm text-gray-600 mb-4">18,000 مجمع / 40,000 مطلوب</p>
-                    <button onclick="openDonateModal()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
+                    <button onclick="initiateDonation()" class="w-full bg-emerald text-white py-3 rounded-xl font-bold hover:shadow-lg transition">تمويل الآن</button>
                 </div>
                 <div class="glass p-6 rounded-2xl shadow-lg hover:shadow-2xl transition">
                     <h3 class="font-bold text-xl mb-2">ورشة تصليح سيارات</h3>
@@ -777,27 +749,62 @@
     </div>
 
     <!-- Modals -->
-    <div id="waqf-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
+<div id="waqf-modal" class="fixed inset-0 bg-black/50 flex items-center justify-center z-50 hidden">
         <div class="glass p-12 rounded-3xl max-w-2xl mx-6 max-h-96 overflow-y-auto">
-            <h2 class="text-3xl font-bold mb-8 text-center">صندوق يسر الوقفي</h2>
-            <div class="grid md:grid-cols-2 gap-6">
-<div class="p-6 bg-white/50 rounded-2xl">
-                    <h3 class="font-bold text-xl mb-4">المساهمة العامة</h3>
-                    <p>إتاحة المساهمة في الوقف القرضي دون تخصيص مجال معين، بحيث تُوجَّه أموال الوقف إلى مختلف مجالات البر والحاجة وفق أولويات الصندوق، بما يسهم في توسيع نطاق القروض الحسنة وتعظيم أثرها الاجتماعي.</p>
-                </div>
-<div class="p-6 bg-white/50 rounded-2xl">
-                    <h3 class="font-bold text-xl mb-4">المساهمة الخاصة</h3>
-                    <p>إتاحة تخصيص الوقف القرضي لدعم فئة أو مجال محدد، مثل: دعم الزواج، أو التعليم، أو العلاج، أو غيرها من المجالات الإنسانية، بحيث تُوجَّه المساهمة لخدمة هذا المجال تحديدًا عبر القروض الحسنة.</p>
+            <h2 class="text-3xl font-bold mb-8 text-center text-gold">صندوق يسر الوقفي</h2>
+            
+            <!-- Type Selection -->
+            <div class="mb-8 p-6 bg-white/70 rounded-2xl">
+                <h3 class="font-bold text-xl mb-4 text-center">نوع التبرع الوقفي</h3>
+                <label class="flex items-center mb-3">
+                    <input type="radio" name="waqf-type" value="general" checked class="mr-3 w-5 h-5 text-emerald">
+                    <span class="font-bold text-lg">عام للصندوق</span>
+                </label>
+                <label class="flex items-center mb-6">
+                    <input type="radio" name="waqf-type" value="specific" class="mr-3 w-5 h-5 text-emerald">
+                    <span class="font-bold text-lg">خاص لطلب معين</span>
+                </label>
+                
+                <!-- Specific Request Dropdown (hidden by default) -->
+                <div id="specific-requests" class="hidden mb-4">
+                    <label class="block text-sm font-bold mb-2">اختر الطلب:</label>
+                    <select id="request-select" class="w-full p-3 border rounded-xl focus:ring-gold">
+                        <option value="">-- اختر طلباً --</option>
+                    </select>
                 </div>
             </div>
+            
+            <!-- Amount -->
             <div class="mt-6 p-4 bg-white/70 rounded-2xl">
-                <h4 class="font-bold text-lg mb-3">تبرع للصندوق</h4>
-                <input type="number" id="waqf-amount" placeholder="المبلغ بالريال" class="w-full p-3 border rounded-xl mb-3 focus:ring-emerald">
-                <button onclick="waqfDonate()" class="w-full bg-emerald text-white py-2 rounded-xl font-bold">تبرع الآن</button>
+                <h4 class="font-bold text-lg mb-3">المبلغ بالريال</h4>
+                <input type="number" id="waqf-amount" placeholder="500" class="w-full p-3 border rounded-xl mb-3 focus:ring-emerald text-xl text-center" min="10">
+                <button id="waqf-donate-btn" onclick="waqfDonate()" class="w-full bg-gradient-to-r from-emerald to-gold text-white py-3 rounded-xl font-bold text-lg hover:shadow-2xl transition">تبرع الآن لصندوق يسر الوقفي</button>
             </div>
-            <button onclick="closeWaqfModal()" class="mt-4 w-full text-gray-600 py-2 rounded-xl border">إغلاق</button>
+            <button onclick="closeWaqfModal()" class="mt-4 w-full text-gray-600 py-2 rounded-xl border font-medium hover:bg-gray-100 transition">إغلاق</button>
         </div>
     </div>
+
+    <script>
+        // Waqf modal enhancements
+        document.addEventListener('DOMContentLoaded', function() {
+            const specificRadio = document.querySelector('input[value="specific"]');
+            const specificDiv = document.getElementById('specific-requests');
+            const requestSelect = document.getElementById('request-select');
+            
+            // Populate requests dropdown
+            yusrRequests.forEach(req => {
+                const option = document.createElement('option');
+                option.value = req.name;
+                option.textContent = `${req.name} (${req.amount.toLocaleString()} ريال)`;
+                requestSelect.appendChild(option);
+            });
+            
+            // Toggle specific requests
+            specificRadio.addEventListener('change', function() {
+                specificDiv.classList.toggle('hidden', !this.checked);
+            });
+        });
+    </script>
 
 
     <!-- Donate Modal similar -->
@@ -812,7 +819,7 @@
 
     <!-- Footer -->
     <footer class="bg-gray-800 text-white py-12 px-6 text-center">
-        <p>&copy; 2024 يسر للقرض الحسن. جميع الحقوق محفوظة.</p>
+&copy; 2026 يسر للقرض الحسن. جميع الحقوق محفوظة.
     </footer>
 
     <script src="main.js"></script>
